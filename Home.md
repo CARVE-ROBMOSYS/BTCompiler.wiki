@@ -1,5 +1,3 @@
-Welcome to the BTCompiler wiki!
-
 This wiki contains the implementation notes for the BT compiler.
 
 ## Roadmap
@@ -14,10 +12,10 @@ The roadmap for the first phase of the project is roughly as follows:
 
 ## Table of contents
 
-[Design decisions for the formalization of BTs](https://github.com/CARVE-ROBMOSYS/BTCompiler/wiki/Design-decisions-for-the-formalization-of-BTs)
+[Design decisions for the formalization of BTs](Design-decisions-for-the-formalization-of-BTs)
 
 [Design decisions for the formalization of hFSMs](Design-decisions-for-the-formalization-of-hFSMs)
 
-Notes on the operational semantics
+[Notes on the operational semantics](Notes-on-the-operational-semantics)
 
 
