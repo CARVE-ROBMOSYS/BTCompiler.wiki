@@ -22,6 +22,7 @@ Here is a list of relevant-looking projects from [the directory of "user-contrib
     + Transitions
     + Time, TimeSyntax, Timebase
     + PAutomata, PAuto
+
     (see also Paulin-Mohring in Kobayashi, Pierce (eds), p.309))
 
 - [coq-fairisle](https://github.com/coq-contribs/fairisle) (written in 2005)
@@ -30,7 +31,7 @@ Here is a list of relevant-looking projects from [the directory of "user-contrib
 
 ### Formalization of UML Statecharts by Sheng, Dou, Yang
 
-[This paper](https://link.springer.com/article/10.1631/FITEE.1601196) looks very relevant.
+[This paper](https://link.springer.com/article/10.1631/FITEE.1601196) looks very relevant. They start from a small-step operational semantics given by von der Beeck in 2002. Code is available.
 
 
 ## Starting from scratch
