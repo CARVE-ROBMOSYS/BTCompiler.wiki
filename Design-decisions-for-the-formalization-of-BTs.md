@@ -8,7 +8,27 @@ It makes sense, at least as a first step, to limit ourselves to the "core nodes"
 
 ### The troublesome `parallel` node
 
-(TBW)
+The `parallel` node is unique among BT nodes in that it is not concerned with managing the execution flow of its children (as for the `sequence` and `fallback` nodes) but only with combining their result.
+
+Let us focus for the moment on the `parallel` node with 2 children only. Its action has a very nice description in terms of binary operators of a [three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic). Specifically:
+
+* A node `parallel 0 a b` always return `true`.
+* A node `parallel 1 a b` returns true iff at least one of `a` and `b` returns true, so it implements the logical OR operation.
+* A node `parallel 2 a b` returns true iff both `a` and `b` return true, so it implements the logical AND operation.
+
+This actually holds for any number of children: `parallel 1 a1 ... an` is just `OR(a1, ..., an)` and similarly `parallel n a1 ... an` coincides with `AND(a1, ..., an)`. Since both AND and OR operators are associative, in this case it is actually possible to re-express these nodes as a composition of binary nodes, for instance one has
+
+* `parallel 1 a b c` = `parallel 1 a (parallel 1 b c)`
+* `parallel 1 a b c d` = `parallel 1 a (parallel 1 b (parallel 1 c d))`
+* ...and so on.
+
+This simplicity is deceiving, however: things become much more complicated for `parallel` nodes with `n` children and threshold `i`, where `1 < i < n`.
+
+Let us consider for instance the first nontrivial case, `parallel 2 a b c`. To express this as a composition of binary nodes we must partition in some way the set `{a,b,c}` into two subsets, say `{a,b}` and `{c}`. However, this is an artificial distinction which was not part of the original problem, so our answer cannot in fact depend on the chosen decomposition. In other words, we must in some way take account of all the possible subdivisions.
+
+(to be completed...)
+
+
 
 ## Mutual induction vs. nested induction
 
