@@ -33,8 +33,19 @@ Here is a list of relevant-looking projects from [the directory of "user-contrib
 
 [This paper](https://link.springer.com/article/10.1631/FITEE.1601196) looks very relevant. They start from a small-step operational semantics given by von der Beeck in 2002. Code is available.
 
-
 ## Starting from scratch
 
-Of course, another option is to roll out a completely new implementation.
+However, our best option is probably to start from scratch and develop a completely new implementation.
+
+The main reason for this is that we need to keep an eye towards the extraction of a workable specification of the FSM to be feeded into the NuSmv model checker. The easiest way to do this seems to be the following:
+
+- embed a (very) restricted subset of the SMV specification language into Coq;
+- use the input BT to generate, not directly a FSM, but a specification of a FSM, written in the above language;
+- at this point it should be trivial to extract a real specification to be feeded into NuSmv.
+
+In other words, we "reify" the FSM into a specification.
+
+
+
+
 
