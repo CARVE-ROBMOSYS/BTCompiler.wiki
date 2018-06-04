@@ -40,12 +40,10 @@ However, our best option is probably to start from scratch and develop a complet
 The main reason for this is that we need to keep an eye towards the extraction of a workable specification of the FSM to be feeded into the NuSmv model checker. The easiest way to do this seems to be the following:
 
 - embed a (very) restricted subset of the SMV specification language into Coq;
-- use the input BT to generate, not directly a FSM, but a specification of a FSM, written in the above language;
-- at this point it should be trivial to extract a real specification to be feeded into NuSmv.
+- use the input BT to generate (not directly an abstract FSM but) a **specification** of a FSM, written in the above language;
+- at this point it should be trivial to extract a real specification to be feeded into NuSmv: it is essentially a matter of translating a sequence of expressions of the embedded language into a text file.
 
-In other words, we "reify" the FSM into a specification.
+In other words, we "reify" the FSM into a specification, skipping the abstract step altogether.
 
-
-
-
+One problem with this approach could be: are we able to prove anything nontrivial at all? Why use Coq in the first place if we deal only with concrete stuff?
 
