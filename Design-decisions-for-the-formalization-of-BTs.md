@@ -35,7 +35,7 @@ and re-expressing OR and AND operators using `parallel` nodes:
 
 `(parallel 2 a b c) := (parallel 1 (parallel 2 a b) (parallel 2 (parallel 1 a b) c))`
 
-So we see that a parallel node with the "intermediate" threshold 2 can actually be expressed as a combination of binary parallel nodes with "extremal" thresholds 1 and 2. This seems to be the case also for general values of `i` and `n`, but the details are not easy to work out and will probably involve some heavy combinatorics.
+So we see that a parallel node with the "intermediate" threshold 2 can actually be expressed as a combination of binary parallel nodes with "extremal" thresholds. This seems to be the case also for general values of `i` and `n`, but the details are not easy to work out and will probably involve some heavy combinatorics.
 
 
 ## Mutual induction vs. nested induction
