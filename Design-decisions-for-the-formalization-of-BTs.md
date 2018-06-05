@@ -26,7 +26,7 @@ This simplicity is deceiving, however: things become much more complicated for `
 
 Let us consider for instance the first nontrivial case, `parallel 2 a b c`. To express this as a composition of binary nodes we must partition in some way the set `{a,b,c}` into two subsets, say `{a,b}` and `{c}`. However, this is an artificial distinction which was not part of the original problem, so our answer cannot in fact depend on the chosen decomposition. In other words, we must in some way take account of all the possible subdivisions.
 
-This case is still manageable: the node `parallel 2 a b c` should return
+In this case the combinatorics is still manageable: the node `parallel 2 a b c` should return
 
 - true when `(parallel 2 a b) = true OR ((parallel 1 a b) = true AND c = true)`
 - false when `(parallel 1 a b) = false OR (parallel 1 a c) = false OR (parallel 1 b c) = false`
@@ -35,7 +35,7 @@ and re-expressing OR and AND operators using `parallel` nodes:
 
 `(parallel 2 a b c) := (parallel 1 (parallel 2 a b) (parallel 2 (parallel 1 a b) c))`
 
-So we see that a parallel node with the "intermediate" threshold 2 can actually be expressed as a combination of binary parallel nodes with "extremal" thresholds 1 and 3. This seems to be the case also for general values of `i` and `n`, but the details are not easy to work out and will probably involve some heavy combinatorics.
+So we see that a parallel node with the "intermediate" threshold 2 can actually be expressed as a combination of binary parallel nodes with "extremal" thresholds 1 and 2. This seems to be the case also for general values of `i` and `n`, but the details are not easy to work out and will probably involve some heavy combinatorics.
 
 
 ## Mutual induction vs. nested induction
