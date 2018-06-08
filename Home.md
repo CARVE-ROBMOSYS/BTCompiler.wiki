@@ -5,10 +5,10 @@ This wiki contains the implementation notes for the BT compiler.
 The roadmap for the first phase of the project is roughly as follows:
 
 - [ ] Write a Coq module defining the BT data type, some helper functions, and (perhaps) prove some useful lemmas about them.
-- [ ] Write (or re-engineer starting from existing code) a Coq module defining a suitable kind of hierarchical finite state machine (e.g. the "program graphs" of the Baier-Katoen book)
-- [ ] Define a translator from BTs to (h)FSM realizing the abstract operational semantics
+- [ ] Write (or re-engineer starting from existing code) a Coq module defining a suitable kind of hierarchical finite state machine, with an eye towards mechanized extraction of a corresponding NuSmv specification.
+- [ ] Define a map from BTs to (h)FSM realizing the abstract operational semantics
 - [ ] Prove some results about the generated hFSMs (e.g. ticks always terminate, etc.)
-- [ ] (optionally) Optimize the above modules with an eye towards program extraction.
+- [ ] (optionally) Optimize the above modules to improve the efficiency of the extracted code.
 
 ## Table of contents
 
