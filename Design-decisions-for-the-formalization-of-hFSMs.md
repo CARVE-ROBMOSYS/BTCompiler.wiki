@@ -37,13 +37,16 @@ Here is a list of relevant-looking projects from [the directory of "user-contrib
 
 However, our best option is probably to start from scratch and develop a completely new implementation.
 
-The main reason for this is that we need to keep an eye towards the extraction of a workable specification of the FSM to be feeded into the NuSmv model checker. The easiest way to do this seems to be the following:
+One of the reasons to do this is the following. In order to proceed with the automatic extraction of a workable specification of the FSM (to be feeded into the NuSmv model checker), we need our "FSM" datatype to mirror as close as possible the way in which a FSM is specified in the SMV language. None of the above implementations fares well in this respect. Moreover the implementations in coq/contrib are (tipically) purely declarative, i.e. they model a transition relation as a term of type States -> States -> Prop. These terms do not survive program extraction, so from our perspective this approach is useless.
 
-- embed a (very) restricted subset of the SMV specification language into Coq;
-- use the input BT to generate (not directly an abstract FSM but) a **specification** of a FSM, written in the above language;
-- at this point it should be trivial to extract a real specification to be feeded into NuSmv: it is essentially a matter of translating a sequence of expressions of the embedded language into a text file.
+So for us it is natural to model a transition relation as an element of an inductive type which is built in a "step by step" way by adding transitions, in a manner which parallels the way a FSM is specified in SMV (namely: state space described by variables on finite sets, transitions specified by invariants and `next` assignments, epsilon-transitions specified by `define` statements).
 
-In other words, we "reify" the FSM into a specification, skipping the abstract step altogether.
+In this way it should be feasible to mechanically translate an element of this datatype into a NuSmv specification (that actually uses a very restricted subset of the smv language).
 
-One problem with this approach could be: are we able to prove anything nontrivial at all? Why use Coq in the first place if we deal only with concrete stuff?
 
+Many questions remain:
+
+- do we need to explicitly define a (deep) embedding of (a subset of) the SMV language in order to do the above?
+- which properties can we prove about this FSM datatype?
+- what is the relationship with the specifications of FSMs in the Smartsoft toolchain?
+- a completely different approach would be to define a shallow embedding of the operational semantics of BTs directly into Coq (cf. Stefano's code). If this road is pursued, is it feasible to define a "deep-to-shallow" translation (and perhaps use it for the theorem-proving part)?
