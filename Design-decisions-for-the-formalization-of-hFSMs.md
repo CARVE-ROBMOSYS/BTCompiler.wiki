@@ -49,4 +49,3 @@ Many questions remain:
 - do we need to explicitly define a (deep) embedding of (a subset of) the SMV language in order to do the above?
 - which properties can we prove about this FSM datatype?
 - what is the relationship with the specifications of FSMs in the Smartsoft toolchain?
-- a completely different approach would be to define a shallow embedding of the operational semantics of BTs directly into Coq (cf. Stefano's code). If this road is pursued, is it feasible to define a "deep-to-shallow" translation (and perhaps use it for the theorem-proving part)?
