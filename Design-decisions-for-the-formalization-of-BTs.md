@@ -57,6 +57,5 @@ A priori, there are two ways to implement trees with arbitrary branching in Coq:
      | node: Symbol -> list ntree -> ntree.
   ```
 In the second case, we could use functions and theorems of the standard library. Unfortunately, working with nested inductive types is also more involved (e.g. one needs to specify induction and recursion principles by hand...)
-  
 
-
+Another reason to use mutual induction with a specialized `btforest` type is that in this way we can enforce the constraint according to which a BT inner node always has at least one child directly at the type level (obviously, regular Coq lists can be emtpy).
