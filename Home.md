@@ -2,23 +2,25 @@ This wiki contains the implementation notes for the BT compiler.
 
 ## Roadmap
 
-A roadmap for the first phase of the project, with progress:
-
 - [X] Write a Coq module defining the BT data type, some helper functions, and (perhaps) prove some useful lemmas about them.
 
-    STATUS: essentially done; two different implementations available (binary branching/arbitrary branching), will decide about which one to use later; still unclear which lemmas (if any) are needed.
+    **STATUS: done**; two implementations available (binary branching/arbitrary branching), will decide about which one to use later; still unclear which lemmas (if any) are needed.
 
-- [ ] Write (or re-engineer starting from existing code) a Coq module defining a suitable kind of hierarchical finite state machine, with an eye towards mechanized extraction of a corresponding NuSmv specification.
+- [ ] Write (or re-engineer starting from existing code) a Coq module defining a suitable kind of hierarchical finite state machine, with an eye towards compilation into Smartsoft.
 
-    STATUS: in progress; literature review ended, working out a formalization based on inductive definitions for both states AND transitions.
+    **STATUS: in progress**; literature review ended, working out a formalization based on inductive definitions for both states & transitions. Still unclear how to do the Smartsoft integration.
 
-- [ ] Define a map from BTs to (h)FSM realizing the abstract operational semantics
+- [ ] (deliverable 4.1) Define a map from BTs to (h)FSM realizing the abstract operational semantics
 
-    STATUS: not yet started; however, a shallow embedding of the operational semantics as Gallina program is available for experimentation.
+    **STATUS: not yet started**; however, a shallow embedding of the operational semantics of BTs as a Gallina program is available for experimentation.
 
-- [ ] Prove some results about the generated hFSMs (e.g. ticks always terminate, execution is deterministic, etc.)
+- [ ] (deliverable 5.1) Prove some results about the generated hFSMs (e.g. ticks always terminate, execution is deterministic, etc.)
 
-- [ ] (optionally) Optimize the above modules to improve the efficiency of the extracted code.
+    **STATUS: not yet started**
+
+- [ ] (deliverable 5.2) Write a tool to extract from a BT + annotations a formal specification which can be directly feeded into the NuSMV model checker.
+
+    **STATUS: in progress**; deep embedding of (micro-)SMV language into Coq completed, translation tool in development.
 
 ## Table of contents
 
@@ -27,5 +29,3 @@ A roadmap for the first phase of the project, with progress:
 [Design decisions for the formalization of hFSMs](Design-decisions-for-the-formalization-of-hFSMs)
 
 [Notes on the operational semantics](Notes-on-the-operational-semantics)
-
-
