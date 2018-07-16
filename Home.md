@@ -12,7 +12,7 @@ This wiki contains the implementation notes for the BT compiler.
 
 - [ ] (deliverable 4.1) Define a map from BTs to (h)FSM realizing the abstract operational semantics
 
-    **STATUS: not yet started**; however, a shallow embedding of the operational semantics of BTs as a Gallina program is available and can be leveraged to build an *interpreter* (not a compiler) for BTs.
+    **STATUS: to do**; however, a shallow embedding of the operational semantics of BTs as a Gallina program is available and can be leveraged to build an *interpreter* (not a compiler) for BTs.
 
 - [ ] (deliverable 5.1) Prove some results about the generated hFSMs (e.g. ticks always terminate, execution is deterministic, etc.)
 
