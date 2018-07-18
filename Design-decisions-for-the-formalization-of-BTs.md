@@ -4,7 +4,8 @@ This page records the rationale for the design decisions we took during the defi
 
 ### Basic nodes (constructors)
 
-It makes sense, at least as a first step, to limit ourselves to the "core nodes" in the BT specification: the Sequence, Fallback and Parallel composition nodes. The remaining constructors may be lumped together in a further "Decorator" constructor (as in [the book](https://arxiv.org/abs/1709.00084) by Colledanchise-Ogren) taking as a parameter the particular operation to be performed on the child tree.
+The current formalization of BTs distinguishes between a set of "core nodes" (the `Sequence`, `Fallback` and `Parallel` composition) and a further set of primitives lumped together in a `Decorator` constructor (as in [the book](https://arxiv.org/abs/1709.00084) by Colledanchise-Ogren). Currently the only supported decorators are `Not` and `IsRunning`. In the book a couple of other decorators (called `max-N-tries` and `max-T-sec`) are briefly described. These decorators are characterized by the reliance on some form of "stored state": e.g. the `max-N-tries` is supposed to memorize how many times the child has failed and not tick it anymore when this number is higher than a certain threshold. In our formalization for BTs, nodes have no mechanism for long-term state storage (i.e. persistent between a tick and the following one), hence these algorithms are not expressible. It seems that any form of persistent state has to be implemented by providing suitable basic skills (e.g. communication with a "parameter server") and handling state using these skills. (A similar caveat also applies for the so-called "starred nodes".)
+
 
 ### The troublesome `parallel` node
 
