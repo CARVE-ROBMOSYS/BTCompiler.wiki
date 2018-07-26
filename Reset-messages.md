@@ -29,8 +29,8 @@ Here the five possible cases after the first tick are
 4. (A1=Runn, A2=None, result=Runn)
 5. (A1=Succ, A2=None, result=Succ)
 
-Here it seems that we should reset A2 in cases 2-3 if, at the next execution, A1 returns Runn or Succ.
+We should reset A2 in cases 2-3 if, at the next execution, A1 returns Runn or Succ.
 
 ## Parallel nodes
 
-For parallel nodes, a "short-circuit" semantics seems appropriate: as soon as enough children have returned Succ of Fail, we send a reset signal to the ones which have returned Running.
+Finally, for parallel nodes the following semantics seems appropriate: if enough children have returned Succ of Fail such that a decision can be taken, we send a reset signal to the ones which have returned Running. Notice, however, that no cached values are needed here.
