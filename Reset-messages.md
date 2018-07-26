@@ -21,7 +21,16 @@ This return status will be cached in the BT data structure. On the next executio
 
 ## Fallback nodes
 
-Very similar to the previous discussion, with the suitable modifications to account for the different semantics.
+Here the five possible cases after the first tick are
+
+1. (A1=Fail, A2=Fail, result=Fail)
+2. (A1=Fail, A2=Runn, result=Runn)
+3. (A1=Fail, A2=Succ, result=Succ)
+4. (A1=Runn, A2=None, result=Runn)
+5. (A1=Succ, A2=None, result=Succ)
+
+Here it seems that we should reset A2 in cases 2-3 if, at the next execution, A1 returns Runn or Succ. Is this what is expected?
+
 
 ## Parallel nodes
 
