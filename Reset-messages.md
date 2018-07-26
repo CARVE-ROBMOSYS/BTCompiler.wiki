@@ -17,7 +17,7 @@ This return status will be cached in the BT data structure. On the next executio
     + Skill A1 returns again Succ. In this case no reset actions are needed, evaluation proceeds as usual.
     + Skill A2 returns Runn or Fail. In this case we must send a reset signal to A2, or (more generally) to each successive child of the Sequence node whose previous (cached) result was Succ or Runn (but not Fail).
 
-(Notice that Cases 3-5 would *also* need a different algorithm in case of a "node with memory" (a.k.a. starred node); in any case, we decided not to implement such nodes as primitives -- they are trivially implementable via a binary fallback subtree).
+(Notice that Cases 3-5 would *also* need a different algorithm in case of a "node with memory" (a.k.a. starred node); in any case, it does not seem necessary to provide such nodes as primitives -- they are trivially implementable via a binary fallback subtree).
 
 ## Fallback nodes
 
