@@ -18,9 +18,9 @@ This wiki contains the implementation notes for the BT compiler.
 
     **STATUS: trivial** for the interpreter obtained by code extraction, **to do** for the equivalent state machine.
 
-- [ ] (deliverable 5.2) Write a tool to extract from a BT + annotations a formal specification which can be directly feeded into the NuSMV model checker.
+- [X] (deliverable 5.2) Write a tool to extract from a BT + annotations a formal specification which can be directly feeded into the NuSMV model checker.
 
-    **STATUS: in progress**; deep embedding of (micro-)SMV language into Coq completed, translation tool in development (for the moment using binary nodes only).
+    **STATUS: almost done**; deep embedding of (micro-)SMV language into Coq completed, translation tool working, only missing part is automatic generation of OCRA input file.
 
 ## Table of contents
 
@@ -28,4 +28,4 @@ This wiki contains the implementation notes for the BT compiler.
 
 [Design decisions for the formalization of hFSMs](Design-decisions-for-the-formalization-of-hFSMs)
 
-[Notes on the operational semantics](Notes-on-the-operational-semantics)
+[Structure of BT library](Structure-of-BT-library)
