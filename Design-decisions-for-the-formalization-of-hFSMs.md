@@ -42,10 +42,3 @@ One of the reasons to do this is the following. In order to proceed with the aut
 For us it is more natural to model a transition relation as an element of an inductive type which is built in a "step by step" way by adding transitions, in a manner which parallels the way a FSM is specified in SMV (namely: state space described by variables on finite sets, transitions specified by invariants and `next` assignments, epsilon-transitions specified by `define` statements).
 
 In this way it should be feasible to mechanically translate an element of this datatype into a NuSmv specification (that actually uses a very restricted subset of the smv language).
-
-
-Many questions remain:
-
-- do we need to explicitly define a (deep) embedding of (a subset of) the SMV language in order to do the above?
-- which properties can we prove about this FSM datatype?
-- what is the relationship with the specifications of FSMs in the Smartsoft toolchain?
