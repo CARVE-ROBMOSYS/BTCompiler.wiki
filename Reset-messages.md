@@ -1,4 +1,4 @@
-The following is a sketch for the proposed mechanism for sending "reset messages" to skills.
+**NOTE**: this approach to reset messages is not the one we used in the end. This page is left here only for reference purposes.
 
 ## Sequence nodes
 
