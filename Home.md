@@ -12,16 +12,8 @@ This wiki contains the implementation notes for the BT translation tools.
 
 - [X] (deliverable 5.1) Implement the semantics of NuSmv HFSM execution in Coq and prove the equivalence with the cerfified interpreter.
 
-    **STATUS: done**: an informal equivalence proof can be found in the D5.1 report.
+    **STATUS: done**; an informal equivalence proof can be found in the D5.1 report.
 
 - [X] (deliverable 5.2) Write a tool to extract from a BT + annotations a formal specification which can be feeded directly into the NuSMV and OCRA tools.
 
     **STATUS: done**; deep embedding of (micro-)SMV language into Coq completed, translation tool & automatic generation of OCRA input file working as sketched in the August, 1st meeting.
-
-## Table of contents
-
-[Design decisions for the formalization of BTs](Design-decisions-for-the-formalization-of-BTs)
-
-[Design decisions for the formalization of hFSMs](Design-decisions-for-the-formalization-of-hFSMs)
-
-[Structure of BT library](Structure-of-BT-library)
