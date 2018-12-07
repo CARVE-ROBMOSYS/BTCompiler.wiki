@@ -10,9 +10,9 @@ This wiki contains the implementation notes for the BT translation tools.
 
     **STATUS: done** via a shallow embedding of the operational semantics as a Gallina program.
 
-- [ ] (deliverable 5.1) Implement the semantics of NuSmv HFSM execution in Coq and prove the equivalence with the cerfified interpreter.
+- [X] (deliverable 5.1) Implement the semantics of NuSmv HFSM execution in Coq and prove the equivalence with the cerfified interpreter.
 
-    **STATUS: almost done**: HFSM execution semantics has been implemented, an (informal) equivalence proof looks feasible.
+    **STATUS: done**: an informal equivalence proof can be found in the D5.1 report.
 
 - [X] (deliverable 5.2) Write a tool to extract from a BT + annotations a formal specification which can be feeded directly into the NuSMV and OCRA tools.
 
